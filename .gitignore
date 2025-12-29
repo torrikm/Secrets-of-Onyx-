@@ -63,3 +63,6 @@ Desktop.ini
 
 # Plastic SCM
 .plastic/
+
+# Large files
+**/*.hdr
