@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &7194277740991123037
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 588375354261661204}
+  - component: {fileID: 3169066974977560283}
+  m_Layer: 0
+  m_Name: SoundManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &588375354261661204
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7194277740991123037}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 26.13734, y: 1.37736, z: 36.42255}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3169066974977560283
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7194277740991123037}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7afe37fe07e52fe43a4c4720292baa8c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SoundManager
+  musicSource: {fileID: 0}
+  defaultMusic: {fileID: 8300000, guid: 9730c91a59d24924bb88f0bb09b0abcd, type: 3}
+  playMusicOnAwake: 1
+  ambientSource: {fileID: 0}
+  voiceSource: {fileID: 0}
+  sfxSource: {fileID: 0}
+  uiClick: {fileID: 8300000, guid: d34b6a35581d0134fa417ca1e1ed8481, type: 3}
+  walkFootsteps:
+  - {fileID: 8300000, guid: a4c51e9d8f4045f4ab02a6b63d2c1896, type: 3}
+  runFootsteps:
+  - {fileID: 8300000, guid: 54c8d2e88f3ba78459269448c62d47c3, type: 3}
+  jump: {fileID: 8300000, guid: cd6568477cf561646a71f0ed579017f5, type: 3}
+  bookDestroy: {fileID: 8300000, guid: c240a8f274212b64ab15b7e989e56b01, type: 3}

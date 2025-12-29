@@ -1,0 +1,50 @@
+/* Контейнер HUD */
+#hud-container {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: auto
+    height: auto;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 10px;
+    border-radius: 12px;
+}
+
+/* Весь бар */
+#stamina-bar {
+    width: 300px;
+    height: 16px;
+    margin-bottom: 6px;
+    background-color: rgba(40, 40, 50, 0.8);
+    border-radius: 12px;
+    border: 2px solid rgba(255, 100, 100, 0.4);
+    overflow: hidden;
+}
+
+/* Прячем стандартный текст ProgressBar */
+#stamina-bar .unity-progress-bar__title,
+#stamina-bar .unity-progress-bar__label {
+    display: none;
+}
+
+/* Заполненная часть */
+#stamina-fill {
+    height: 100%;
+    width: 100%;
+    background-color: rgba(13, 255, 78, 0.75);
+    border-radius: 12px;
+    transition: width 0.12s ease;
+}
+
+/* Текст stamina */
+#stamina-text {
+    color:  rgba(13, 255, 78, 0.6);
+    font-size: 20px;
+    -unity-font-style: bold;
+    -unity-text-outline-width: 1px;
+    -unity-text-outline-color: black;
+    text-shadow: 0 0 6px rgba(40, 40, 50, 0.8);
+    display: none;
+}

@@ -1,0 +1,64 @@
+Реализация Пула Объектов
+Создайте скрипт VFXPool.cs. Мы используем структуру очереди (Queue), чтобы реализовать кольцевой буфер: мы берем самый старый объект, используем его и возвращаем в конец очереди.
+
+using System.Collections.Generic;
+using UnityEngine;
+
+public class VFXPool : MonoBehaviour
+{
+    public static VFXPool Instance { get; private set; }
+
+    [Header("Settings")]
+    [SerializeField] private GameObject prefab; // Ссылка на префаб эффекта
+    [SerializeField] private int poolSize = 30; // Размер пула
+
+    private Queue<GameObject> pool = new Queue<GameObject>();
+
+    private void Awake()
+    {
+        // Реализация Синглтона
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        Instance = this;
+
+        InitializePool();
+    }
+
+    private void InitializePool()
+    {
+        for (int i = 0; i < poolSize; i++)
+        {
+            GameObject obj = Instantiate(prefab, transform);
+            obj.SetActive(false); // Сразу выключаем
+            pool.Enqueue(obj);    // Добавляем в очередь
+        }
+    }
+
+    public void Spawn(Vector3 position, Quaternion rotation)
+    {
+        if (pool.Count == 0) return;
+
+        // 1. Извлекаем объект из начала очереди
+        GameObject obj = pool.Dequeue();
+
+        // 2. Устанавливаем позицию и поворот
+        obj.transform.position = position;
+        obj.transform.rotation = rotation;
+        
+        // 3. Включаем объект (Particle System начнет проигрываться)
+        obj.SetActive(true);
+
+        // 4. Возвращаем объект в конец очереди.
+        // Благодаря настройке "Stop Action: Disable", он сам выключится через секунду,
+        // но ссылка на него уже будет ждать в очереди.
+        pool.Enqueue(obj);
+    }
+}
+
+Настройка на сцене:
+Создайте пустой GameObject, назовите VFXManager.
+Добавьте компонент VFXPool.
+В поле Prefab назначьте ваш префаб VFX_Hit.

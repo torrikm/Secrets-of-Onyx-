@@ -1,0 +1,20 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <ui:Style src="QuestJournalStyles.uss" />
+    <ui:VisualElement name="journal-panel" class="journal-overlay">
+        <ui:VisualElement class="journal-window">
+            <!-- Left Panel -->
+            <ui:VisualElement class="left-panel">
+                <ui:VisualElement name="tabs-container" class="tabs-container">
+                    <ui:Button name="tab-quests" text="Квесты" class="tab-button active" />
+                </ui:VisualElement>
+                <ui:ScrollView name="quest-list" class="quest-list" />
+            </ui:VisualElement>
+            
+            <!-- Right Panel -->
+            <ui:VisualElement class="right-panel">
+                <ui:Label name="quest-title" text="Выберите задание" class="quest-title-label" />
+                <ui:Label name="quest-description" text="" class="quest-desc-label" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

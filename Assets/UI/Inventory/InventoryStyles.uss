@@ -1,0 +1,111 @@
+/* Панель инвентаря */
+#inventory-panel {
+    position: absolute;
+    width: 400px;
+    height: 320px;
+    right: 40px;
+    bottom: 40px;
+    padding: 16px;
+    background-color: rgba(15, 15, 20, 0.9);
+    border: 2px solid rgba(180, 150, 255, 0.4);
+    border-radius: 16px;
+    box-shadow: 0 0 25px rgba(150, 120, 255, 0.25);
+    display: none;                  /* 👈 важное! */
+    flex-direction: column;         /* сверху вниз */
+    align-items: center;            /* центрирует по горизонтали */
+    justify-content: flex-start;    /* заголовок сверху */
+}
+
+/* Подсказка взаимодействия */
+#interact-hint {
+    position: absolute;
+    left: 0px;
+    right: 0px;
+    bottom: 110px;
+
+    display: none;
+    opacity: 0;
+
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+
+    padding-left: 12px;
+    padding-right: 12px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+
+    transition-property: opacity;
+    transition-duration: 0.15s;
+}
+
+#interact-hint.visible {
+    display: flex;
+    opacity: 1;
+}
+
+#interact-text {
+    color: #efe8ff;
+    font-size: 24px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    -unity-text-outline-width: 1px;
+    -unity-text-outline-color: black;
+}
+/* Заголовок */
+#inventory-title {
+    color: rgb(230, 210, 255);
+    font-size: 28px;
+    letter-spacing: 1px;
+    -unity-font-style: bold;
+    -unity-text-outline-width: 1px;
+    -unity-text-outline-color: black;
+    text-shadow: 0 0 6px rgba(180, 140, 255, 0.6);
+    margin-bottom: 12px; /* немного места под слоты */
+    align-self: center; /* 👈 принудительно центрирует внутри flex */
+}
+
+
+/* Контейнер для слотов */
+#slots-container {
+    flex-grow: 1;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 10px;
+	padding-top: 50px;
+}
+
+/* Слот */
+.inventory-slot {
+    width: 64px;
+    height: 64px;
+    background-color: rgba(76, 19, 80, 0.32);
+    border: 1px solid rgba(200, 180, 255, 0.2);
+    border-radius: 10px;
+    transition: background-color 0.15s, border-color 0.15s;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    margin: 5px; /* 👈 Добавляет расстояние между слотами */
+}
+
+.inventory-slot:hover {
+    background-color: rgba(200, 180, 255, 0.2);
+    border-color: rgba(220, 200, 255, 0.6);
+}
+
+/* Количество предметов */
+.slot-quantity-label {
+    position: absolute;
+    right: 4px;
+    bottom: 4px;
+    font-size: 16px;
+    -unity-font-style: bold;
+    color: white;
+    -unity-text-outline-width: 1px;
+    -unity-text-outline-color: black;
+}
+
+

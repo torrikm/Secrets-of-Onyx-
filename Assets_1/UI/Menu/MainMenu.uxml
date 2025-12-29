@@ -1,0 +1,276 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/Menu/MenuStyles.uss?fileID=7433441132597879392&amp;guid=8ef2a5d91902bc741bd1ed16b6e930f7&amp;type=3#MenuStyles" />
+    <ui:VisualElement name="root" class="menu-bg">
+        <ui:VisualElement name="main-panel" class="main-menu-left">
+            <ui:Label name="title" text="VIKA GAME" class="main-title" />
+            <ui:Button name="btn-continue" text="ПРОДОЛЖИТЬ" class="menu-button" />
+            <ui:Button name="btn-new-game" text="НОВАЯ ИГРА" class="menu-button" />
+            <ui:Button name="btn-settings" text="НАСТРОЙКИ" class="menu-button" />
+            <ui:Button name="btn-controls" text="УПРАВЛЕНИЕ" class="menu-button" />
+            <ui:Button name="btn-quit" text="ВЫХОД" class="menu-button" />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="controls-panel" class="panel" style="display: none;">
+            <ui:Label text="Управление" class="title" />
+            <ui:Label text="Движение" class="section-title" />
+            <ui:VisualElement class="controls-list">
+                <ui:VisualElement class="controls-row controls-row--tight">
+                    <ui:Label text="Движение" class="controls-action" />
+                    <ui:VisualElement class="controls-keys">
+                        <ui:Label text="W" class="keycap" />
+                        <ui:Label text="A" class="keycap" />
+                        <ui:Label text="S" class="keycap" />
+                        <ui:Label text="D" class="keycap" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="controls-row controls-row--tight">
+                    <ui:Label text="Спринт" class="controls-action" />
+                    <ui:VisualElement class="controls-keys">
+                        <ui:Label text="Shift" class="keycap keycap--wide" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="controls-row controls-row--tight">
+                    <ui:Label text="Прыжок" class="controls-action" />
+                    <ui:VisualElement class="controls-keys">
+                        <ui:Label text="Space" class="keycap keycap--wide" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement class="divider" />
+
+            <ui:Label text="Взаимодействие" class="section-title" />
+            <ui:VisualElement class="controls-list">
+                <ui:VisualElement class="controls-row controls-row--tight">
+                    <ui:Label text="Взаимодействовать" class="controls-action" />
+                    <ui:VisualElement class="controls-keys">
+                        <ui:Label text="E" class="keycap" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="controls-row controls-row--tight">
+                    <ui:Label text="Превращение" class="controls-action" />
+                    <ui:VisualElement class="controls-keys">
+                        <ui:Label text="F" class="keycap" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement class="divider" />
+
+            <ui:Label text="Интерфейс" class="section-title" />
+            <ui:VisualElement class="controls-list">
+                <ui:VisualElement class="controls-row controls-row--tight">
+                    <ui:Label text="Пауза" class="controls-action" />
+                    <ui:VisualElement class="controls-keys">
+                        <ui:Label text="Esc" class="keycap keycap--wide" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:Label text="Подсказка: все кнопки можно менять позже через Input System." class="hint" />
+            <ui:Button name="btn-controls-back" text="Назад" class="button" />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="settings-panel" class="panel panel--fullpage" style="display: none;">
+            <ui:Label text="Настройки" class="title" />
+            
+            <ui:VisualElement class="settings-layout">
+                <ui:VisualElement class="settings-left">
+                    <ui:ScrollView name="settings-scroll" class="settings-scroll">
+                        
+                        <ui:VisualElement class="section-header">
+                            <ui:Label text="Звук" class="section-name" />
+                        </ui:VisualElement>
+                        
+                        <ui:VisualElement name="row-master-vol" class="setting-row">
+                            <ui:Label text="Общая громкость" class="setting-label" />
+                            <ui:VisualElement class="stepper">
+                                <ui:Button name="master-vol-dec" text="−" class="stepper__btn" />
+                                <ui:Label name="master-vol-value" text="100%" class="stepper__value" />
+                                <ui:Button name="master-vol-inc" text="+" class="stepper__btn" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        
+                        <ui:VisualElement name="row-music-vol" class="setting-row">
+                            <ui:Label text="Музыка" class="setting-label" />
+                            <ui:VisualElement class="stepper">
+                                <ui:Button name="music-vol-dec" text="−" class="stepper__btn" />
+                                <ui:Label name="music-vol-value" text="80%" class="stepper__value" />
+                                <ui:Button name="music-vol-inc" text="+" class="stepper__btn" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        
+                        <ui:VisualElement name="row-sfx-vol" class="setting-row">
+                            <ui:Label text="Звуковые эффекты" class="setting-label" />
+                            <ui:VisualElement class="stepper">
+                                <ui:Button name="sfx-vol-dec" text="−" class="stepper__btn" />
+                                <ui:Label name="sfx-vol-value" text="100%" class="stepper__value" />
+                                <ui:Button name="sfx-vol-inc" text="+" class="stepper__btn" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        
+                        <ui:VisualElement name="row-voice-vol" class="setting-row">
+                            <ui:Label text="Голос" class="setting-label" />
+                            <ui:VisualElement class="stepper">
+                                <ui:Button name="voice-vol-dec" text="−" class="stepper__btn" />
+                                <ui:Label name="voice-vol-value" text="100%" class="stepper__value" />
+                                <ui:Button name="voice-vol-inc" text="+" class="stepper__btn" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        
+                        <ui:VisualElement name="row-ambient-vol" class="setting-row">
+                            <ui:Label text="Окружение" class="setting-label" />
+                            <ui:VisualElement class="stepper">
+                                <ui:Button name="ambient-vol-dec" text="−" class="stepper__btn" />
+                                <ui:Label name="ambient-vol-value" text="70%" class="stepper__value" />
+                                <ui:Button name="ambient-vol-inc" text="+" class="stepper__btn" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <ui:VisualElement class="section-divider" />
+
+                        <ui:VisualElement class="section-header">
+                            <ui:Label text="Графика" class="section-name" />
+                        </ui:VisualElement>
+                        
+                        <ui:VisualElement name="row-quality" class="setting-row">
+                            <ui:Label text="Качество графики" class="setting-label" />
+                            <ui:VisualElement class="stepper">
+                                <ui:Button name="quality-dec" text="−" class="stepper__btn" />
+                                <ui:Label name="quality-value" text="Высокое" class="stepper__value" />
+                                <ui:Button name="quality-inc" text="+" class="stepper__btn" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        
+                        <ui:VisualElement name="row-resolution" class="setting-row">
+                            <ui:Label text="Разрешение" class="setting-label" />
+                            <ui:VisualElement class="stepper">
+                                <ui:Button name="resolution-dec" text="−" class="stepper__btn" />
+                                <ui:Label name="resolution-value" text="1920×1080" class="stepper__value" />
+                                <ui:Button name="resolution-inc" text="+" class="stepper__btn" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        
+                        <ui:VisualElement name="row-fullscreen" class="setting-row">
+                            <ui:Label text="Режим экрана" class="setting-label" />
+                            <ui:VisualElement class="stepper">
+                                <ui:Button name="fullscreen-dec" text="−" class="stepper__btn" />
+                                <ui:Label name="fullscreen-value" text="Полный экран" class="stepper__value" />
+                                <ui:Button name="fullscreen-inc" text="+" class="stepper__btn" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        
+                        <ui:VisualElement name="row-vsync" class="setting-row">
+                            <ui:Label text="VSync" class="setting-label" />
+                            <ui:VisualElement class="stepper">
+                                <ui:Button name="vsync-dec" text="−" class="stepper__btn" />
+                                <ui:Label name="vsync-value" text="Вкл" class="stepper__value" />
+                                <ui:Button name="vsync-inc" text="+" class="stepper__btn" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        
+                        <ui:VisualElement name="row-aa" class="setting-row">
+                            <ui:Label text="Сглаживание" class="setting-label" />
+                            <ui:VisualElement class="stepper">
+                                <ui:Button name="aa-dec" text="−" class="stepper__btn" />
+                                <ui:Label name="aa-value" text="FXAA" class="stepper__value" />
+                                <ui:Button name="aa-inc" text="+" class="stepper__btn" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        
+                        <ui:VisualElement name="row-shadows" class="setting-row">
+                            <ui:Label text="Тени" class="setting-label" />
+                            <ui:VisualElement class="stepper">
+                                <ui:Button name="shadows-dec" text="−" class="stepper__btn" />
+                                <ui:Label name="shadows-value" text="Высокие" class="stepper__value" />
+                                <ui:Button name="shadows-inc" text="+" class="stepper__btn" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        
+                        <ui:VisualElement name="row-fps" class="setting-row">
+                            <ui:Label text="Лимит FPS" class="setting-label" />
+                            <ui:VisualElement class="stepper">
+                                <ui:Button name="fps-dec" text="−" class="stepper__btn" />
+                                <ui:Label name="fps-value" text="60" class="stepper__value" />
+                                <ui:Button name="fps-inc" text="+" class="stepper__btn" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <ui:VisualElement class="section-divider" />
+
+                        <ui:VisualElement class="section-header">
+                            <ui:Label text="Управление" class="section-name" />
+                        </ui:VisualElement>
+                        
+                        <ui:VisualElement name="row-sensitivity" class="setting-row">
+                            <ui:Label text="Чувствительность мыши" class="setting-label" />
+                            <ui:VisualElement class="stepper">
+                                <ui:Button name="sensitivity-dec" text="−" class="stepper__btn" />
+                                <ui:Label name="sensitivity-value" text="50" class="stepper__value" />
+                                <ui:Button name="sensitivity-inc" text="+" class="stepper__btn" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        
+                        <ui:VisualElement name="row-invert-y" class="setting-row">
+                            <ui:Label text="Инверсия по Y" class="setting-label" />
+                            <ui:VisualElement class="stepper">
+                                <ui:Button name="invert-y-dec" text="−" class="stepper__btn" />
+                                <ui:Label name="invert-y-value" text="Выкл" class="stepper__value" />
+                                <ui:Button name="invert-y-inc" text="+" class="stepper__btn" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        
+                        <ui:VisualElement name="row-invert-x" class="setting-row">
+                            <ui:Label text="Инверсия по X" class="setting-label" />
+                            <ui:VisualElement class="stepper">
+                                <ui:Button name="invert-x-dec" text="−" class="stepper__btn" />
+                                <ui:Label name="invert-x-value" text="Выкл" class="stepper__value" />
+                                <ui:Button name="invert-x-inc" text="+" class="stepper__btn" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <ui:VisualElement class="section-divider" />
+
+                        <ui:VisualElement class="section-header">
+                            <ui:Label text="Интерфейс" class="section-name" />
+                        </ui:VisualElement>
+                        
+                        <ui:VisualElement name="row-show-fps" class="setting-row">
+                            <ui:Label text="Показывать FPS" class="setting-label" />
+                            <ui:VisualElement class="stepper">
+                                <ui:Button name="show-fps-dec" text="−" class="stepper__btn" />
+                                <ui:Label name="show-fps-value" text="Выкл" class="stepper__value" />
+                                <ui:Button name="show-fps-inc" text="+" class="stepper__btn" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        
+                        <ui:VisualElement name="row-damage-ind" class="setting-row">
+                            <ui:Label text="Индикатор урона" class="setting-label" />
+                            <ui:VisualElement class="stepper">
+                                <ui:Button name="damage-ind-dec" text="−" class="stepper__btn" />
+                                <ui:Label name="damage-ind-value" text="Вкл" class="stepper__value" />
+                                <ui:Button name="damage-ind-inc" text="+" class="stepper__btn" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                    </ui:ScrollView>
+                </ui:VisualElement>
+
+                <ui:VisualElement class="settings-right">
+                    <ui:VisualElement name="description-panel" class="description-panel">
+                        <ui:Label name="description-title" text="Выберите настройку" class="description-title" />
+                        <ui:Label name="description-text" text="Нажмите на любую настройку слева, чтобы увидеть её подробное описание и рекомендации." class="description-text" />
+                        <ui:Label name="description-hint" text="" class="description-hint" style="display: none;" />
+                    </ui:VisualElement>
+                    
+                    <ui:VisualElement style="flex-grow: 1;" />
+                    
+                    <ui:VisualElement class="buttons-row">
+                        <ui:Button name="btn-settings-reset" text="Сбросить" class="button button--secondary button--half" />
+                        <ui:Button name="btn-settings-back" text="Применить" class="button button--half" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

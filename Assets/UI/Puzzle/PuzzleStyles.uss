@@ -1,0 +1,69 @@
+/* Стили для мини-игры пятнашек */
+
+.puzzle-root {
+    width: 100%;
+    height: 100%;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    display: none;
+}
+
+.board {
+    margin-right: 40px;
+    border: 2px solid #8a2be2;
+    background-color: rgba(75, 0, 130, 0.2);
+
+}
+
+.right-panel {
+    flex-direction: column;
+    align-items: center;
+}
+
+.reference-image {
+    margin: 20px 0;
+    width: 200px;
+    height: 200px;
+    border: 3px solid #9b4dca;
+    border-radius: 10px;
+    background-image: url('project://database/Assets/Lab3/UI/Puzzle/Textures/border.png');
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    background-position: center;
+    padding: 8px;
+    position: relative;
+    overflow: hidden;
+}
+
+.close-button {
+    min-width: 180px;
+    min-height: 50px;
+    margin-top: 10px;
+    background-color: #6a0dad;
+    color: #ffffff;
+    border: 2px solid #9b4dca;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.close-button:hover {
+    background-color: #8a2be2;
+}
+
+.close-button:active {
+    background-color: #6a0dad;
+}
+
+/* Стили для плиток пазла */
+.puzzle-tile {
+    background-color: rgba(147, 112, 219, 0.2);
+    border: 1px solid #9370db;
+}
+
+.puzzle-tile:hover {
+    background-color: rgba(147, 112, 219, 0.4);
+}

@@ -1,0 +1,15 @@
+.fps-root {
+    position: absolute;
+    right: 16px;
+    top: 14px;
+    padding: 3px 5px;
+    background-color: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(180, 150, 255, 0.25);
+}
+
+.fps-label {
+    font-size: 14px;
+    -unity-font-style: bold;
+    color: rgba(240, 240, 255, 0.95);
+    -unity-text-align: middle-left;
+}

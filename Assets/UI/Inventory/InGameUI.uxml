@@ -1,0 +1,95 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/Lab3/UI/Inventory/InventoryStyles.uss?fileID=7433441132597879392&amp;guid=e88d5688615dd164d8190a8658b3bf15&amp;type=3#InventoryStyles" />
+    <Style src="project://database/Assets/Lab3/UI/Inventory/CharacteristicsUI.uss?fileID=7433441132597879392&amp;guid=31d597641ae27cf4ebf682ed80afaf25&amp;type=3#CharacteristicsUI" />
+    <Style src="project://database/Assets/Lab3/UI/Inventory/Dialogue.uss?fileID=7433441132597879392&amp;guid=9d60e4eb13f41b749b3ccdab15fefb0a&amp;type=3#Dialogue" />
+    <Style src="project://database/Assets/UI/Menu/MenuStyles.uss?fileID=7433441132597879392&amp;guid=8ef2a5d91902bc741bd1ed16b6e930f7&amp;type=3#MenuStyles" />
+    <ui:VisualElement name="inventory-panel" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/Lab3/UI/Inventory/Textures/back2.png?fileID=2800000&amp;guid=2efbd78c93c758f46bdecf73a97adcff&amp;type=3#back2&quot;); opacity: 0.95; bottom: 28px; right: 28px;">
+        <ui:Label text="Инвентарь" name="inventory-title" style="width: 168px; left: 121px; -unity-text-align: upper-center; position: absolute; top: 23px;" />
+        <ui:VisualElement name="slots-container" style="flex-grow: 1; opacity: 1; background-image: none; width: 325px; height: 250px;" />
+        <ui:VisualElement name="hud-container" style="flex-grow: 1;" />
+    </ui:VisualElement>
+    <ui:VisualElement name="hud-container" style="flex-grow: 1;">
+        <ui:VisualElement name="stamina-bar" class="hud-bar">
+            <ui:VisualElement name="stamina-fill" class="hud-bar__fill hud-bar__fill--stamina" />
+        </ui:VisualElement>
+        <ui:Label text="Выносливость" name="stamina-text" />
+    </ui:VisualElement>
+    <ui:VisualElement name="dialogue-box">
+        <ui:Label text="Label" name="character-name" />
+        <ui:Label text="Label" name="sentence-text" />
+        <ui:Button text="Продолжить" name="continue-button" />
+        <ui:VisualElement name="choices-container" />
+    </ui:VisualElement>
+    <ui:VisualElement name="pause-root" class="menu-bg" style="display: none; position: absolute; left: 0; top: 0; right: 0; bottom: 0;">
+        <ui:VisualElement name="pause-main-panel" class="panel">
+            <ui:Label text="Пауза" class="title" />
+            <ui:Button name="btn-resume" text="Продолжить" class="button" />
+            <ui:Button name="btn-pause-controls" text="Управление" class="button" />
+            <ui:Button name="btn-main-menu" text="В главное меню" class="button" />
+            <ui:Button name="btn-quit-game" text="Выход" class="button button--danger" />
+        </ui:VisualElement>
+        <ui:VisualElement name="pause-controls-panel" class="panel" style="display: none;">
+            <ui:Label text="Управление" class="title" />
+            <ui:Label text="Движение" class="section-title" />
+            <ui:VisualElement class="controls-list">
+                <ui:VisualElement class="controls-row controls-row--tight">
+                    <ui:Label text="Движение" class="controls-action" />
+                    <ui:VisualElement class="controls-keys">
+                        <ui:Label text="W" class="keycap" />
+                        <ui:Label text="A" class="keycap" />
+                        <ui:Label text="S" class="keycap" />
+                        <ui:Label text="D" class="keycap" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="controls-row controls-row--tight">
+                    <ui:Label text="Спринт" class="controls-action" />
+                    <ui:VisualElement class="controls-keys">
+                        <ui:Label text="Shift" class="keycap keycap--wide" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="controls-row controls-row--tight">
+                    <ui:Label text="Прыжок" class="controls-action" />
+                    <ui:VisualElement class="controls-keys">
+                        <ui:Label text="Space" class="keycap keycap--wide" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement class="divider" />
+
+            <ui:Label text="Взаимодействие" class="section-title" />
+            <ui:VisualElement class="controls-list">
+                <ui:VisualElement class="controls-row controls-row--tight">
+                    <ui:Label text="Взаимодействовать" class="controls-action" />
+                    <ui:VisualElement class="controls-keys">
+                        <ui:Label text="E" class="keycap" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="controls-row controls-row--tight">
+                    <ui:Label text="Превращение" class="controls-action" />
+                    <ui:VisualElement class="controls-keys">
+                        <ui:Label text="F" class="keycap" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement class="divider" />
+
+            <ui:Label text="Интерфейс" class="section-title" />
+            <ui:VisualElement class="controls-list">
+                <ui:VisualElement class="controls-row controls-row--tight">
+                    <ui:Label text="Пауза" class="controls-action" />
+                    <ui:VisualElement class="controls-keys">
+                        <ui:Label text="Esc" class="keycap keycap--wide" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:Label text="Подсказка: все кнопки можно менять позже через Input System." class="hint" />
+            <ui:Button name="btn-pause-controls-back" text="Назад" class="button" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement name="interact-hint">
+        <ui:Label name="interact-text" />
+    </ui:VisualElement>
+</ui:UXML>

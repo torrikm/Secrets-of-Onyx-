@@ -1,0 +1,165 @@
+/* QuestJournalStyles.uss */
+
+/* Основная панель (фон затемнения) */
+.journal-overlay {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(15, 15, 20, 0.92);
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Контейнер окна журнала */
+.journal-window {
+    flex-direction: row;
+    width: 80%;
+    height: 80%;
+    background-color: rgba(30, 20, 45, 0.96);
+    border-width: 2px;
+    border-color: rgba(180, 150, 255, 0.45);
+    border-radius: 16px;
+}
+
+/* Левая панель (список) */
+.left-panel {
+    width: 35%;
+    border-right-width: 1px;
+    border-color: rgba(180, 150, 255, 0.25);
+    background-color: rgba(25, 18, 40, 0.95);
+    border-top-left-radius: 16px;
+    border-bottom-left-radius: 16px;
+}
+
+/* Правая панель (детали) */
+.right-panel {
+    width: 65%;
+    padding: 30px;
+    background-color: rgba(30, 20, 50, 0.96);
+    border-top-right-radius: 16px;
+    border-bottom-right-radius: 16px;
+}
+
+/* Контейнер вкладок */
+.tabs-container {
+    flex-direction: row;
+    height: 50px;
+    background-color: rgba(20, 12, 35, 0.98);
+    border-top-left-radius: 12px;
+}
+
+/* Кнопки вкладок (базовый стиль) */
+.tab-button {
+    flex-grow: 1;
+    margin: 0;
+    border-width: 0;
+    border-bottom-width: 3px;
+    border-color: rgba(0,0,0,0); /* Прозрачная граница по умолчанию */
+    background-color: rgba(0,0,0,0);
+    color: #e9e3ff;
+    font-size: 16px;
+    -unity-font-style: bold;
+    transition: 0.2s;
+}
+
+.tab-button:hover {
+    background-color: rgba(80, 60, 130, 0.9);
+    color: #ffffff;
+}
+
+/* Активная вкладка */
+.tab-button.active {
+    border-bottom-color: #7a5cff; /* Фиолетовый как в диалогах */
+    color: #ffffff;
+    background-color: rgba(90, 70, 160, 0.95);
+}
+
+/* Список квестов */
+.quest-list {
+    flex-grow: 1;
+    padding: 12px;
+}
+
+/* Убираем горизонтальную полосу прокрутки у ScrollView списка квестов */
+.quest-list .unity-scroll-view__horizontal-scroller,
+.quest-list .unity-scroll-view__horizontal-scroller-slider {
+    display: none;
+}
+
+/* Элемент списка квестов (кнопка) */
+.quest-item {
+    height: 50px;
+    margin-bottom: 8px;
+    background-color: rgba(60, 40, 110, 0.98);
+    border-width: 1px;
+    border-color: rgba(200, 180, 255, 0.5);
+    border-radius: 12px;
+    color: #ffffff;
+    font-size: 16px;
+    -unity-text-align: middle-left;
+    padding-left: 18px;
+    transition: background-color 0.12s ease, border-color 0.12s ease, scale 0.12s ease;
+}
+
+.quest-item:hover {
+    background-color: rgba(95, 70, 170, 0.99);
+    border-color: rgba(230, 210, 255, 0.9);
+    scale: 1.02;
+}
+
+.quest-item:active {
+    background-color: rgba(45, 25, 95, 0.99);
+}
+
+/* Выполненный квест */
+.quest-item.completed {
+    background-color: rgba(30, 30, 40, 0.98);
+    border-color: rgba(100, 100, 120, 0.5);
+    color: #888888;
+}
+
+.quest-item.completed:hover {
+    background-color: rgba(45, 45, 60, 0.99);
+    border-color: rgba(130, 130, 150, 0.9);
+    color: #aaaaaa;
+}
+
+/* Заголовок квеста */
+.quest-title-label {
+    font-size: 32px;
+    -unity-font-style: bold;
+    margin-bottom: 20px;
+    color: #e6d2ff; /* Мягкий светлый заголовок в общей палитре */
+    border-bottom-width: 2px;
+    border-color: rgba(180, 150, 255, 0.4);
+    padding-bottom: 10px;
+}
+
+/* Описание квеста */
+.quest-desc-label {
+    font-size: 18px;
+    white-space: normal;
+    margin-bottom: 30px;
+    color: #e9e3ff;
+    line-height: 1.2; /* Не работает в старых версиях, но полезно */
+}
+
+/* Награды */
+.quest-rewards-label {
+    font-size: 16px;
+    color: #b9ffd1; /* Чуть светлее зелёный для лучшей читаемости */
+    -unity-font-style: normal;
+    margin-top: auto; /* Прижмет к низу, если родитель flex */
+    padding-top: 12px;
+    padding-bottom: 10px;
+    padding-left: 12px;
+    padding-right: 12px;
+    border-top-width: 1px;
+    border-color: rgba(180, 150, 255, 0.35);
+    background-color: rgba(20, 40, 30, 0.55);
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}

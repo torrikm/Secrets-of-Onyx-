@@ -1,0 +1,10 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/Lab3/UI/Puzzle/PuzzleStyles.uss?fileID=7433441132597879392&amp;guid=9377dfc15e4923e4a83b7c835022614f&amp;type=3#PuzzleStyles" />
+    <ui:VisualElement name="puzzle-root" class="puzzle-root">
+        <ui:VisualElement name="board" class="board" />
+        <ui:VisualElement name="right-panel" class="right-panel">
+            <ui:VisualElement name="reference-image" class="reference-image" />
+            <ui:Button name="close-button" text="Закрыть" class="close-button" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

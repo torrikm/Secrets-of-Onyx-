@@ -1,0 +1,4 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/QuestJournalStyles.uss?fileID=7433441132597879392&amp;guid=5f50f7b7e6297a84d8669699a332d9e0&amp;type=3#QuestJournalStyles" />
+    <ui:Button name="quest-item-button" text="Quest Title" class="quest-item" />
+</ui:UXML>
